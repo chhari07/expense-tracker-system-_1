@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Header Card -->
+<div class="card shadow-lg border-0 mb-4" style="background: linear-gradient(135deg, #4e73df, #1cc88a);">
+    <div class="card-body text-white text-center">
+        <h2 class="fw-bold"> Expense Dashboard</h2>
+        <h4>Total Expense: ₹ {{ total }}</h4>
+    </div>
+</div>
+
+
+<!-- Expense Table Card -->
+<div class="card shadow-lg border-0">
+    <div class="card-body">
+
+        <div class="table-responsive">
+            <table class="table table-hover table-striped align-middle text-center">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Amount (₹)</th>
+                        <th>Date</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for exp in expenses %}
+                    <tr>
+                        <td class="fw-semibold">{{ exp.title }}</td>
+                        <td>
+                            <span class="badge bg-info text-dark">
+                                {{ exp.category }}
+                            </span>
+                        </td>
+                        <td class="text-success fw-bold">
+                            ₹ {{ exp.amount }}
+                        </td>
+                        <td>{{ exp.date }}</td>
+
+                        <td>
+                            <a href="/edit/{{ exp.id }}" ">
+                                Edit
+                            </a>
+                        </td>
+
+                        <td>
+                            <a href="/delete/{{ exp.id }}" 
+                               
+                               onclick="return confirm('Are you sure you want to delete?')">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
